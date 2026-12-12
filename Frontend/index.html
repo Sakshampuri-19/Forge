@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F o r g e</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+  
+  
+                                     <!-- fonts -->
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Manrope:wght@200..800&family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+                                                             
+
+                                                        <!-- LOGGED OUT NAV BAR -->
+
+
+
+
+ <header class="navbar" id="loggedoutNavbar">
+        <div class = "logo" >
+           <p id="forgeLogo">FORGE</p>
+        </div>
+
+       <div class="nav">
+            <a href="#home" class="abthom"> Today</a>
+
+             <a href="#about" class="abthom">About</a>
+        </div>
+       <div class="auth-button">
+            <button class="butt1" id="signinbtn">SIGN IN</button>
+            <button class="butt2" id="signupbtn">SIGN UP</button>
+        </div>
+</header>
+
+
+                                                          
+                                                     <!-- LOGGED IN NAVBAR -->
+
+
+
+<div class="loggedinhero navbar" id="loggedinhero" hidden>           <!-- we used hidden here as we this will only be shown to user after he is logged in -->
+
+        <header class="navbar">
+
+            <div class = "logo" >
+           <p id="forgeLogo">FORGE</p>
+        </div>
+          <div class="nav">
+            <a href="#home" class="abthom"> Today</a>
+
+             <a href="#about" class="abthom">About</a>
+        </div>
+
+            <div class="auth-button">
+                <button type="button" id="logoutbtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </header>
+
+</div>
+
+
+ 
+
+                                                               <!-- HERO-SPACE -->
+
+
+
+<main>
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <p class="eyebrow">A CLEARER KIND OF DAY</p>            
+
+             <!-- first line-> eyebrow -->
+            <h1>
+                MAKE ROOM<br>
+                FOR WHAT <br>
+                MATTERS.
+            </h1>
+
+            <p class="hero-desc">
+                   One thing at a time. Nothing more.
+            </p>
+
+            <div class="hero-button">
+                <button class="enterbtn ">ENTER YOUR SPACE</button>
+                <button class="explorebtn">EXPLORE FORGE</button>
+                
+            </div>
+
+
+        </div>
+        <div class="hero-sphere">
+            <!-- create sphere in this div -->
+        </div>
+
+
+`
+    </section>
+
+</main>
+
+                                                <!-- A B O U T -->
+
+<section class="about-section" id="about">
+
+    <p class="about eyebrow">THE PHILOSOPHY</p>
+
+    <h2>About
+         <span>FORGE</span>
+        </h2>
+
+    <p class="about-description">
+        FORGE is built on a simple belief:
+        discipline is not created overnight.
+        It is forged through small actions,
+        repeated with intention.
+    </p> 
+
+    <div class="about-cards">
+
+        <div class="about-card">
+            <h3>01 / FOCUS</h3>
+            <p>
+                Eliminate distractions.
+                Give your attention to what matters.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>02 / CONSISTENCY</h3>
+            <p>
+                Progress comes from showing up,
+                even on the days you don't feel like it.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>03 / DISCIPLINE</h3>
+            <p>
+                Build habits that move you closer
+                to the person you want to become.
+            </p>
+        </div>
+
+    </div>
+
+    <p class="about-footer">
+        BUILT WITH INTENTION. MADE FOR PROGRESS.
+    </p>
+
+</section>
+
+
+                                        <!-- # W O R K S P A C E    T H A T    W I L L   C O M E   A F T E R    L O G - I N -->
+                          
+<section class="workspace" id="workspace" hidden >                      <!-- this is hidden cuz user can see it after login only -->
+
+    <div class="workspace_logo">
+        <span>Entering Focus</span>
+    </div>
+
+    <header class="workspaceHeader" >
+        <p class="eyebrow">
+            YOUR PERSONAL SPACE
+        </p>
+        <h2>Today, in focus.</h2>
+        <button type="button" id="workspacelogoutbtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Log Out
+        </button>
+
+    </header>
+
+    <form class="taskInputSection" id="taskform">
+        <input
+        id="taskInput"
+        type="text"
+        placeholder="What deserves Your Attention?"
+        required>
+
+        <button type="submit" class="addTask">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+    </form>
+    <div class="taskList" id="task_list">
+
+
+    </div>
+
+</section>
+
+
+
+
+
+                                            <!-- # P O P -  U P S   A N D   O V E R L A Y S -->
+
+                                                   <!-- L O G I N -->
+<div class="login-overlay" id="login" hidden>
+
+    <div class="login">
+           
+    
+        <p class="eyebrow" id="authwelcm">WELCOME TO FORGE</p>
+         <button type="button" class="close_overlay" id="close_loginbtn">&times;</button>
+        <h2 class="authheadings" >Enter Your Space</h2>
+        
+        <p class="overlay_desc ">
+              Access your midnight workspace and priorities
+        </p>
+
+        <form class="login-forms">
+
+            <label for="login_Email ">EMAIL  ADDRESS</label>
+            <input 
+            type="email"
+            id="login_Email"
+            placeholder="Enter Your Email"
+            required>
+
+
+            <label for="login_Password ">PASSWORD</label>
+            <input
+            type="password"
+            id="login_Password"
+            placeholder="Enter Password"
+            required>
+
+            <button type="submit" class="authentication_buttons">Sign In →</button>
+        </form>
+        <div class="auth_Footer">
+            
+            Don't Have An Account 
+            <a href="#register" class="openregisterButton">Sign up</a>
+            
+        </div>
+    </div>
+    
+</div>
+
+                                              <!-- R E G I S T R A T I O N            O V W E R L A Y -->
+
+<div class="registration_overlay" id="register" hidden>
+
+    <div class="register">
+        <button type="button" class="close_overlay" id="closeregisterbtn">&times;</button>
+
+        <p class="eyebrow" >BEGIN YOUR FOCUS</p>
+        <h2 class="authheadings">Create an Account</h2>
+        <p class="overlay_desc">Join Forge to cultivate silence, intention, and clarity</p>
+
+        <form class="register_forms">
+            <label for="Full_Name">Full Name</label>
+            <input
+            id="Full_Name"
+            type="text"
+            placeholder="e.g. Julian cole"
+            required>
+
+
+            <label for="register_Email">Email Address</label>
+            <input
+            id="register_Email"
+            type="email"
+            placeholder="name@example.com"
+            required>
+
+
+            <label for="register_Password">Password</label>
+            <input
+            id="register_Password"
+            type="password"
+            placeholder="Minimum 6 Characters"
+            required>
+
+            <label for="confirm_Password">Confirm password</label>
+            <input
+            id="confirm_Password"
+            type="password"
+            placeholder="Re-enter Password"
+            required>
+
+            <button type="submit" class="authentication_buttons">Create Account → </button>
+
+        </form>
+        <div class="auth_Footer">
+            Already Have An Account
+                <a href="#login" class="openloginButton">log in</a>
+            
+        </div>
+
+
+    </div>
+</div>
+   
+
+<script src="./JS/login.js"></script>
+<script src="./JS/register.js"></script>
+<script src="./JS/deleteTask.js"></script>
+<script src="./JS/tasks.js"></script>
+<script src="./JS/addTask.js"></script>
+<script src="./JS/updateTask.js"></script>
+
+
+</body>
+</html>
