@@ -856,3 +856,54 @@ a{
 .workspace_logo:hover{
     background-color:rgba(21, 20, 20,0.3)
 }
+
+
+
+
+/* WORKSPACE RESPONSIVENESS */
+
+@media (max-width: 1024px) {
+    .workspace {
+        width: 100%;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .workspace {
+        width: 100%;
+        padding: 15px;
+        flex-direction: column;
+    }
+
+    .workspace .sidebar {
+        width: 100%;
+        height: auto;
+    }
+
+    .workspace .main-content {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .workspace {
+        padding: 10px;
+    }
+
+    .workspace .sidebar,
+    .workspace .main-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .workspace .task-container {
+        grid-template-columns: 1fr;
+    }
+
+    .workspace input,
+    .workspace button {
+        max-width: 100%;
+    }
+}
