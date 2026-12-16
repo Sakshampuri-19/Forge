@@ -910,6 +910,6 @@ a{
         visibility: hidden;
     }
     .workspaceHeader button{
-        width: 0.5rem;
+        visibility: hidden;
     }
 }
