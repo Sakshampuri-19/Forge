@@ -1,11 +1,10 @@
-
-
 async function addTask(){
     const task_text = document.getElementById("taskInput").value;             // we writes this inside function as we want latest value whenever user types if we write it outside functoin it will executes whenever we load web but will have " " <- this same value
     const response = await fetch("http://localhost:5000/Forge/Task",
         {method : "POST",
             
-            headers : {"Content-Type" : "application/json",
+            headers : {
+                "Content-Type" : "application/json",
                 "Authorization": `Bearer ${localStorage.getItem("token")}`
             },
 
@@ -15,6 +14,7 @@ async function addTask(){
             })
         }
     )
+
     if (!response.ok) {
     console.log("Failed to add task");
     return;
@@ -23,7 +23,8 @@ async function addTask(){
     const data = await response.json();                                 
     console.log(data)
 
-getTask();
+
+    getTask();
 document.getElementById("taskInput").value = "";             // input will not have previous traces of tasks
 }
 const taskForm = document.getElementById("taskform");

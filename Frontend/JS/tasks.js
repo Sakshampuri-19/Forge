@@ -68,11 +68,12 @@ data.tasks.forEach(function(task){
             taskRow.replaceChild(editInput, task_text);
 
             const saveButton = document.createElement("button");
-            saveButton.textContent = "Save";
+
+            saveButton.innerHTML='<i class="fa-solid fa-floppy-disk"></i>';            
 
             saveButton.addEventListener("click", function() {
 
-                const updated_task = editInput.value.trim();
+                const updated_task = editInput.value;
 
                 if (updated_task === "") {
                     alert("Task cannot be empty");

@@ -10,11 +10,8 @@ const secretKey = process.env.JWT_Secret;
 
 router.post("/login",(req,res)=>{
     const {Email ,Password}=req.body;
-    if (!Email || !Password) {
-    return res.status(400).json({
-        message: "Email and password are required"
-            });
-        }
+   
+
 
     sql.query("SELECT * FROM Users where Email =? ",[Email],(err,result)=>{
         if(err){
@@ -30,6 +27,7 @@ router.post("/login",(req,res)=>{
                 message :"details not found"
             })
         }
+        
         const user = result[0]
 
         bcrypt.compare(Password,user.Hash_pass,(err,isMatch)=>{              // we won't be using conditions here we will use bcrypt.compare here because as we know while storing hash pass in db ther is a random value added and then hashed(salt) right soo salt is different every time soo using condition will not give true even if user entered correct password due to salt and that's why we use bcrypt comapre it gets the orignal salt used in hashed pass and then compare them

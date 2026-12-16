@@ -5,7 +5,7 @@ const express = require("express");
 
 const secretKey = process.env.JWT_Secret;
 
-const { verify }= require("../JWT");
+const { verify } = require("../JWT");
 
 
 function authorization(req,res,next){
@@ -16,9 +16,6 @@ function authorization(req,res,next){
         message: "Token Not Found"
     });
 }
-
-
-
     
     //authorization contain of bearer and token in form of [ bearer  token]//
 

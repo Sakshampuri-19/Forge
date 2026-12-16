@@ -1,14 +1,16 @@
 
 require("dotenv").config({ path: "./secret.env" });    // node doesnt automatically read .env that's why we write dotenv adn we can load that using process      
-
+/* now we wont need this as we are going to uplaod secret key in railway -> variable but with using process we can still use it anywhere*/
 const express = require("express");
 const cors = require("cors");
 
 const app = express();
 
-app.use(cors({
+/*app.use(cors({
     origin: "http://127.0.0.1:5500"
-}));
+
+}));*/ 
+/*BUT NOW WE WILL NOT BE USING LOCAL FRONTEND SO WE GOTTA CHANGE CORS too*/
 
 app.use(express.json());
 
@@ -46,7 +48,17 @@ app.use("/Forge", authorization,del)
 
 
 
-
+/*
 app.listen(5000, () => {
     console.log("Forge server running on port 5000");
+});*/
+
+
+/*Now we are not running it locally so local port won't work 
+and as we are using railway soo process.env.PORT gets the port assigned by Railway.*/
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+    console.log(`Forge server running on port ${PORT}`);
 });

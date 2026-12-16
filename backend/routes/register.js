@@ -7,13 +7,7 @@ const sql = require("../../database")
 router.post("/register",async(req,res)=>{                    //making this aync function cuz we will use await and await can be used only inside an async function
      const { Name , Email , Password} = req.body;
 
-     if(!Name || !Email || !Password ){
-        res.status(404).json({
-            message : "All fields Are required"
-        })
-        return
 
-     }
 
      try{
          const Hash_pass = await bcrypt.hash(Password,10);                //here we have used await as we don't want promise object to be stored but we want to store hashed password
@@ -35,10 +29,6 @@ router.post("/register",async(req,res)=>{                    //making this aync 
             message:"Unexpected error occured"
         })
     }
-
-
-
-
 })
 
 module.exports=router;

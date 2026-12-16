@@ -18,6 +18,12 @@ body{
 
     overflow-y: auto;                                 /*to add scrolling if contnet height is more thant display size*/
 }
+
+
+
+                              /* N A V B A R*/
+
+
 .navbar{
     
     width: 100%;
@@ -28,10 +34,14 @@ body{
     border-bottom: 1px solid #29292D;
     padding:0 3%;
     align-items: center;
+    transition:all 0.3s ease;
    
     
 }
+.navbar:hover{
+    transform:scale(1.01);
 
+}
                                                      /* L A N D I N G P A G E/ HERO */
 #forgeLogo{
     font-family: 'Manrope', sans-serif;
@@ -85,16 +95,25 @@ a{
     padding: 0.5rem 1.5rem;
 
 }
+
+
+                                                      /*H E R O  S P A C E*/
+
+
 .hero{
   
     display: flex;
-    background-color:#f2f2f2 ;
+    
     
     padding :7rem  4rem;
     position :relative;
     background-color:rgba(31, 3, 3, 0.45);
+    transition:all 0.3s ease;
     
-    min-height: 800px;
+    min-height: 900px;
+}
+.hero:hover{
+    transform:scale(1.01)
 }
 
 
@@ -410,23 +429,30 @@ a{
     background-color: #171719;
     border: 1px solid #39393D;
     border-radius: 12px;
+    transition: transform 0.3s ease;
 
 }
-
+.taskInputSection:hover{
+    transform : scale(1.03)
+}
 
 
 .taskInputSection input {
     flex: 1;
     background: transparent;
     border: none;
-    color: #F5F5F5;
+    outline: none;
+    color: #706060;
     font-family: 'Manrope', sans-serif;
-    font-size: 15px;
+    font-size: 1rem;
 }
 
 .taskInputSection input::placeholder {
-    color: #929297;
+    color: #2c2c37;
 }
+
+
+
 
 
 .addTask {
@@ -470,6 +496,14 @@ a{
     .butt2 {
         display: none;
     }
+    .enterbtn{
+        font-size:8px;
+        width:70%;
+    }
+    .explorebtn{
+        font-size: 8px;
+        width: 70%;
+    }
 
     .hero {
         display: flex;
@@ -480,11 +514,11 @@ a{
 
     .hero-sphere {
         display: flex;
-        right: 10%;
-        height: 12rem;
-        width: 12rem;
-        top: auto;
-        bottom: 0%;
+        right: 5%;
+        height: 7rem;
+        width: 7rem;
+        top: 17%;
+        bottom: auto;
         transform: none;
     }
 
@@ -547,10 +581,13 @@ a{
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    color:white
 }
 
-/* Individual task row */
+/* each task row */
 .taskItem {
+    font-family:'Times New Roman', Times, serif;
+    font-size: 1rem;
     border-radius: 5px;
     display: flex;
     align-items: center;
@@ -559,21 +596,27 @@ a{
     border-bottom: 1px solid #252528;
     transition: background 0.2s ease;
     height: 1rem;
-    text-align: center;
+    color:white;
+    
     background-color: #100f0f;
-    width: 60%;
+    width: 65%;
+    transition : transform 0.3s ease;
+
 
 }
 
 /* Hover effect */
 .taskItem:hover {
-    background: #121111;
+    background: #111010;
+    transform:scale(1.02)
+    
 }
 
 /* Task text */
 .taskItem span {
-    color: #313030;
-    font-size: 19px;
+    color: #77777D;
+    
+    font-size: 1rem;
     font-weight: 400;
     letter-spacing: 0.2px;
     flex:1;
@@ -588,7 +631,8 @@ a{
     height: 25px;
     min-width: 25px;
     border: 1px solid #414146;
-    border-radius: 50%;
+    border-radius: 2px;
+    transform:scale(0.5);
     background: transparent;
     cursor: pointer;
     position: relative;
@@ -597,13 +641,14 @@ a{
 
 /* Checked checkbox */
 .taskItem input[type="checkbox"]:checked {
-    background: #DADADA;
+    background: #07eba3;
     border-color: #DADADA;
 }
 
 
 .taskItem input[type="checkbox"]:checked::after {
     content: "✓";
+    transform:scale(1.2);
     position: absolute;
     color: #171719;
     font-size: 16px;
@@ -614,7 +659,7 @@ a{
                                             /* Completed task text */
 .taskItem input[type="checkbox"]:checked + span {
     text-decoration: line-through;
-    color: #77777D;
+    color:#232324
 }
 
 #logoutbtn{
@@ -629,10 +674,14 @@ a{
                                               /* #a b o u t */
 
 .about-section {
+
     padding: 110px 10%;
     background: #171719;
     color: #F5F5F5;
     text-align: center;
+    height: 900px;
+    border-bottom-left-radius: 1.8rem;
+    border-bottom-right-radius: 1.8rem;
 }
 
 .about-eyebrow {
@@ -667,14 +716,34 @@ a{
     gap: 20px;
     margin-top: 65px;
     text-align: left;
+    transition:all 0.4s ease-in;
+
 }
 
 .about-card {
-    padding: 35px 25px;
+    position: relative;
+    flex: 1;
+     padding: 35px 25px;
     border: 1px solid #303034;
     border-radius: 12px;
     background: #202023;
+    transition: transform 0.4s ease, filter 0.4s ease, opacity 0.4s ease;
 }
+
+/* scale the card*/
+.about-card:hover {
+    transform: scale(1.1);
+    z-index: 5;
+}
+
+/* blur carrds whicj arent hovered */
+.about-cards:hover .about-card:not(:hover) {
+    filter: blur(3px);
+    opacity: 0.4;
+}
+
+
+
 
 .about-card h3 {
     font-size: 13px;
@@ -701,6 +770,8 @@ a{
 @media (max-width: 768px) {
     .about-section {
         padding: 80px 7%;
+        border-bottom-left-radius: 5px;
+        border-bottom-right-radius: 5px;
     }
 
     .about-section h2 {
@@ -771,3 +842,17 @@ a{
 
 
 
+/* styling enter focus*/
+
+.workspace_logo{
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+    height: 4rem;
+    border-radius: 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.workspace_logo:hover{
+    background-color:rgba(21, 20, 20,0.3)
+}

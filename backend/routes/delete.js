@@ -22,7 +22,7 @@ router.delete("/Task/:task_id",(req,res)=>{
         }
         if (result.affectedRows === 0){
             return res.status(404).json({
-                message : "There Exist No Task To Delete "
+                message : "Error while Deletig task"
             })
         }
         return res.status(200).json({
