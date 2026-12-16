@@ -1,6 +1,17 @@
 
-require("dotenv").config({ path: "./secret.env" });    // node doesnt automatically read .env that's why we write dotenv adn we can load that using process      
+
+const path = require("path");
+
+require("dotenv").config({                      /* config- dotenv used for reading .env file  and to load them we use process and it can be used by config only
+                                               /* __dirname tells current fileder we are in*/
+    path: path.join(__dirname, "secret.env")
+});
+
+/* using path.join we will get whole path like forge/codes/backend/secretkey
+
+   // node doesnt automatically read .env that's why we write dotenv adn we can load that using process      
 /* now we wont need this as we are going to uplaod secret key in railway -> variable but with using process we can still use it anywhere*/
+
 const express = require("express");
 const cors = require("cors");
 

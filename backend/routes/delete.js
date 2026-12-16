@@ -1,33 +1,37 @@
 
-
-const express = require("express")
-const sql = require("../../database")
+const express = require("express");
+const sql = require("../../database");
 const router = express.Router();
 
+router.delete("/Task/:task_id", async (req, res) => {
 
+    try {
+        const user_id = req.user.user_id;
+        const { task_id } = req.params;
 
+        const result = await sql.query(
+            "DELETE FROM tasks WHERE task_id = $1 AND user_id = $2",
+            [task_id, user_id]
+        );
 
-
-router.delete("/Task/:task_id",(req,res)=>{
-    const task_id = req.params.task_id;
-    const user_id = req.user.user_id;
-
-    sql.query("Delete from tasks where task_id = ? and user_id = ?",[task_id,user_id],(err,result)=>{
-        if(err){
-            console.log("error is",err)
-
-            return res.status(500).json({
-                message : "Error occured while deleting task"
-            })
-        }
-        if (result.affectedRows === 0){
+        if (result.rowCount === 0) {
             return res.status(404).json({
-                message : "Error while Deletig task"
-            })
+                message: "Task not found"
+            });
         }
+
         return res.status(200).json({
-            message : "Task deleted successfully"
-        })
-    })
-})
+            message: "Task deleted successfully"
+        });
+
+    } catch (err) {
+        console.error("Delete Task Error:", err);
+
+        return res.status(500).json({
+            message: "Server encountered an error"
+        });
+    }
+});
+
 module.exports = router;
+

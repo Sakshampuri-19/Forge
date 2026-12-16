@@ -1,7 +1,7 @@
 
 async function delete_task(task_id){
     
-    const response = await fetch(`http://localhost:5000/Forge/Task/${task_id}`,         //when we will create del button we will  attach corresponding task id to each delete button as id is alwasy incresing so when we click ..
+    const response = await fetch(`http://forge-production-ba3fde52.up.railway.app/Forge/Task/${task_id}`,         //when we will create del button we will  attach corresponding task id to each delete button as id is alwasy incresing so when we click ..
         {
             method : "DELETE",
 

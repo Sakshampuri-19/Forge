@@ -1,6 +1,6 @@
 async function addTask(){
     const task_text = document.getElementById("taskInput").value;             // we writes this inside function as we want latest value whenever user types if we write it outside functoin it will executes whenever we load web but will have " " <- this same value
-    const response = await fetch("http://localhost:5000/Forge/Task",
+    const response = await fetch("http://forge-production-ba3fde52.up.railway.app/Forge/Task",
         {method : "POST",
             
             headers : {

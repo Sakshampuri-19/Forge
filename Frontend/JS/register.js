@@ -3,7 +3,7 @@ async function register(){
     const Email = document.getElementById("register_Email").value ;
     const Password = document.getElementById("register_Password").value ;
     const Name = document.getElementById("Full_Name").value ;
-    const response = await fetch("http://localhost:5000/Forge/register",
+    const response = await fetch("https://forge-production-ba3fde52.up.railway.app/Forge/register",
 
         {
             method : "POST",

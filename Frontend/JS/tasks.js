@@ -2,7 +2,7 @@
 
 async function getTask(){
 
-    const response = await fetch("http://localhost:5000/Forge/user",
+    const response = await fetch("http://forge-production-ba3fde52.up.railway.app/Forge/user",
         {
             method : "GET",
 

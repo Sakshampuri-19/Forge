@@ -1,20 +1,15 @@
-const mysql = require( "mysql2");
+const { Pool } = require("pg");
 
-const connection = mysql.createConnection({
+const pool = new Pool({
+    connectionString: process.env.DATABASE_URL
+});
 
-    host :"localhost",
-    user:"root",
-    password:"1234",
-    database:"Forge"
-}
-)
+pool.on("connect", () => {
+    console.log("Connected to Neon PostgreSQL");
+});
 
-connection.connect((err)=>{
-    if (err){
-        console.log("Database cannot be used",err)
-    }
+pool.on("error", (err) => {
+    console.error("Database error:", err);
+});
 
-    console.log("database connected")
-})
-
-module.exports=connection
+module.exports = pool;

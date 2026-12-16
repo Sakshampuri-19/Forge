@@ -3,7 +3,7 @@ async function login(){
     const  Email = document.getElementById("login_Email").value ;
     const  Password = document.getElementById("login_Password").value;
 
-    const response = await fetch("http://localhost:5000/Forge/login",
+    const response = await fetch("http://forge-production-ba3fde52.up.railway.app/Forge/login",
         {
             method : "POST",
 

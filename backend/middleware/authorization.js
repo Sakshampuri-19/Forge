@@ -3,7 +3,7 @@
 
 const express = require("express");
 
-const secretKey = process.env.JWT_Secret;
+const secretKey = process.env.JWT_SECRET
 
 const { verify } = require("../JWT");
 
