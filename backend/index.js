@@ -17,10 +17,13 @@ const cors = require("cors");
 
 const app = express();
 
-/*app.use(cors({
-    origin: "http://127.0.0.1:5500"
-
-}));*/ 
+app.use(cors({
+    origin: [
+        "https://forge-9hcf.netlify.app",
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ]
+}));
 /*BUT NOW WE WILL NOT BE USING LOCAL FRONTEND SO WE GOTTA CHANGE CORS too*/
 
 app.use(express.json());
