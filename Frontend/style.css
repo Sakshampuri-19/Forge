@@ -906,4 +906,7 @@ a{
     .workspace button {
         max-width: 100%;
     }
+    .about-footer{
+        visibility: hidden;
+    }
 }
