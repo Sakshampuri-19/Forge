@@ -12,11 +12,7 @@ router.post("/Task", async (req, res) => {
         const user_id = req.user.user_id;
         const { task_text } = req.body;                         // //we will get {task_text:"   "} from front end i.e, req.body and using {} we will store value of req.body in task_text
 
-        if (!task_text || !task_text.trim()) {
-            return res.status(400).json({
-                message: "Empty task Cannot Be Added"
-            });
-        }
+      
 
         await sql.query(
             "INSERT INTO tasks(task_text, user_id) VALUES($1, $2)",

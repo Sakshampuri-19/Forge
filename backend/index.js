@@ -9,7 +9,7 @@ require("dotenv").config({                      /* config- dotenv used for readi
 
 /* using path.join we will get whole path like forge/codes/backend/secretkey
 
-   // node doesnt automatically read .env that's why we write dotenv adn we can load that using process      
+   // node doesnt automatically read .env that's why we write dotenv and we can load that using process      
 /* now we wont need this as we are going to uplaod secret key in railway -> variable but with using process we can still use it anywhere*/
 
 const express = require("express");
@@ -20,8 +20,7 @@ const app = express();
 app.use(cors({
     origin: [
         "https://forge-9hcf.netlify.app",
-        "http://127.0.0.1:5500",
-        "http://localhost:5500"
+        "http://127.0.0.1:5500"
     ]
 }));
 /*BUT NOW WE WILL NOT BE USING LOCAL FRONTEND SO WE GOTTA CHANGE CORS too*/

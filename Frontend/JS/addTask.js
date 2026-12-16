@@ -8,8 +8,7 @@ async function addTask(){
                 "Authorization": `Bearer ${localStorage.getItem("token")}`
             },
 
-            body : JSON.stringify({                                    // even though we s have send JSON object  express converts it into string form that is why we again convert it int js text 
-
+            body : JSON.stringify({                                    
                 task_text : task_text
             })
         }

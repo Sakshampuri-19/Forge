@@ -17,11 +17,7 @@ router.patch("/Task/:task_id", async (req, res) => {
             [task_text, task_id, user_id]
         );
 
-        if (result.rowCount === 0) {
-            return res.status(404).json({
-                message: "Task not found"
-            });
-        }
+     
 
         return res.status(200).json({
             message: "Task Updated Successfully"

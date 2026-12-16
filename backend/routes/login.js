@@ -1,5 +1,3 @@
-
-
 const express = require("express");
 const router = express.Router();
 
@@ -21,7 +19,6 @@ router.post("/login", async (req, res) => {
             [Email]
         );
 
-        // PostgreSQL stores returned rows inside result.rows
         if (result.rows.length === 0) {
             return res.status(404).json({
                 message: "Details not found"
