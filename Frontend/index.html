@@ -54,11 +54,14 @@
 
             <div class = "logo" >
            <p id="forgeLogo">FORGE</p>
+           
         </div>
           <div class="nav">
             <a href="#home" class="abthom"> Today</a>
+            <a href="#about" class="abthom">About</a>
+            <a href="#" class="abthom" id="boardsTab">Boards</a>
 
-             <a href="#about" class="abthom">About</a>
+             
         </div>
 
             <div class="auth-button">
@@ -306,6 +309,206 @@
 
     </div>
 </div>
+
+                                 <!-- B O A R D S   O V E R L A Y -->
+
+
+
+
+<div class="boards-overlay" id="boardsOverlay" hidden>
+
+    <div class="boards-container">
+
+        <!-- Overlay Header -->
+        <header class="boards-header">
+
+            <p>FORGE · COLLABORATIVE BOARDS</p>
+
+            <button type="button" id="closeBoards" class="close_overlay">
+                &times;
+            </button>
+
+        </header>
+
+        <!-- Boards Content -->
+        <div class="boards-content">
+
+            <div class="boards-heading">
+
+                <div>
+                    <p class="eyebrow">COLLABORATIVE SPACES</p>
+                    <h2>My Boards</h2>
+
+                    <p id="boardsCount">
+                        Your shared and owned boards
+                    </p>
+                </div>
+
+                <div class="boards-actions">
+
+                    <button type="button" id="openInviteBtn" class="butt1">
+                        <i class="fa-solid fa-link"></i>
+                        Open Invite
+                    </button>
+
+                    <button type="button" id="newBoardBtn" class="butt2">
+                        <i class="fa-solid fa-plus"></i>
+                        NEW BOARD
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Board List -->
+            <div class="boards-list" id="boardsList">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+                                            <!-- NEW BOARD OVERLAY -->
+
+<div class="newboard-overlay" id="newBoardOverlay" hidden>
+
+    <div class="newboard-container">
+
+        <button type="button" class="close_overlay" id="closeNewBoard">
+            &times;
+        </button>
+
+        <p class="eyebrow">CREATE A COLLABORATIVE SPACE</p>
+
+        <h2>New Board</h2>
+
+        <p class="overlay_desc">
+            Bring your ideas together and work towards something great.
+        </p>
+
+        <form id="newBoardForm">
+
+            <label for="boardName">BOARD NAME</label>
+
+            <input
+                type="text"
+                id="boardName"
+                placeholder="e.g. Project Alpha"
+                maxlength="100"
+                required
+            >
+
+            <button type="submit" class="butt2">
+                <i class="fa-solid fa-plus"></i>
+                CREATE BOARD
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+                                                    <!-- ACCEPT INVITATION OVERLAY -->
+
+<div class="invite-overlay" id="inviteOverlay" hidden>
+
+    <div class="invite-container">
+
+        <button type="button" class="close_overlay" id="closeInvite">
+            &times;
+        </button>
+
+        <p class="eyebrow">JOIN A COLLABORATIVE SPACE</p>
+
+        <h2>Accept Invitation</h2>
+
+        <p class="overlay_desc">
+            Enter your invitation token to join a shared board.
+        </p>
+
+        <form id="inviteForm">
+
+            <label for="inviteToken">INVITATION TOKEN</label>
+
+            <input
+                type="text"
+                id="inviteToken"
+                placeholder="Paste your invitation token"
+                required
+            >
+
+            <button type="submit" class="butt2">
+                JOIN BOARD →
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+                                                     <!-- COLLABORATIVE BOARD WORKSPACE -->
+
+<section class="board-workspace" id="boardWorkspace" hidden>
+
+    <!-- Workspace Header -->
+
+    <header class="board-workspace-header">
+
+        <button type="button" id="backToBoards">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Boards
+        </button>
+
+        <p class="eyebrow">COLLABORATIVE SPACE</p>
+
+        <h2 id="currentBoardName">Board Name</h2>
+
+        <button type="button" id="inviteMemberBtn">
+            <i class="fa-solid fa-user-plus"></i>
+            Invite Member
+        </button>
+
+    </header>
+
+
+    <!-- Add Task Form -->
+
+    <form class="taskInputSection" id="boardTaskForm">
+
+        <input
+            type="text"
+            id="boardTaskInput"
+            placeholder="What needs to be done?"
+            required
+        >
+
+        <button type="submit" class="addTask">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+
+    </form>
+
+
+    <!-- Shared Task List -->
+
+    <div class="taskList" id="boardTaskList">
+
+    </div>
+
+</section>
+
+
+
+
    
 
 <script src="./JS/login.js"></script>

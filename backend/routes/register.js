@@ -25,9 +25,11 @@ router.post("/register", async (req, res) => {                         ////makin
             [Name, Email, Hash_pass]
         );
 
+        //await sql.query(Name)**   -> sql injection
         return res.status(201).json({
             message: "Registered Successfully"
         });
+
 
     } catch (err) {
 
