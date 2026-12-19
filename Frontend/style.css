@@ -913,3 +913,400 @@ a{
         visibility: hidden;
     }
 }
+
+
+                                                     /* # B o a r d s  */
+
+
+
+.boards-overlay,
+.newboard-overlay,
+.invite-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(12px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.boards-overlay[hidden],
+.newboard-overlay[hidden],
+.invite-overlay[hidden] {
+    display: none !important;
+}
+
+
+
+
+/* BOARDS OVERLAY */
+
+.boards-container {
+    width: 85%;
+    max-width: 1100px;
+    min-height: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    background: #202023;
+    border: 1px solid #39393D;
+    border-radius: 20px;
+
+    padding: 3rem;
+    position: relative;
+    font-family: 'Manrope', sans-serif;
+}
+
+/* BOARDS HEADER */
+
+.boards-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #39393D;
+}
+
+.boards-header p {
+    color: #929297;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* BOARDS CONTENT */
+
+.boards-content {
+    padding-top: 3rem;
+}
+
+.boards-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.boards-heading h2 {
+    font-size: 42px;
+    font-weight: 300;
+    margin: 0.7rem 0;
+}
+
+.boards-heading p:last-child {
+    color: #929297;
+    font-size: 13px;
+}
+
+.boards-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.boards-actions button {
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+}
+
+/* BOARDS LIST */
+
+.boards-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+
+
+/* INDIVIDUAL BOARD CARDS */
+
+.board-card {
+    background: #171719;
+    border: 1px solid #39393D;
+    border-radius: 14px;
+    padding: 2rem;
+
+    min-height: 180px;
+    position: relative;
+
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    cursor: pointer;
+}
+
+.board-card:hover {
+    transform: translateY(-5px);
+    border-color: #777780;
+}
+
+.board-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #F5F5F5;
+    margin-bottom: 1rem;
+}
+
+.board-card p {
+    color: #929297;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.board-card .board-role {
+    display: inline-block;
+    margin-top: 1.5rem;
+
+    color: #AEB3BC;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.board-card .board-arrow {
+    position: absolute;
+    right: 2rem;
+    bottom: 2rem;
+    color: #929297;
+    transition: transform 0.3s ease;
+}
+
+.board-card:hover .board-arrow {
+    transform: translateX(5px);
+}
+
+
+
+/* NEW BOARD & INVITATION OVERLAYS */
+
+.newboard-container,
+.invite-container {
+    width: 35%;
+    max-width: 450px;
+    min-width: 320px;
+
+    padding: 3rem;
+    background: #202023;
+    border: 1px solid #39393D;
+    border-radius: 20px;
+
+    position: relative;
+    font-family: 'Manrope', sans-serif;
+}
+
+.newboard-container h2,
+.invite-container h2 {
+    font-size: 32px;
+    font-weight: 300;
+    margin-top: 1rem;
+}
+
+.newboard-container form,
+.invite-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.newboard-container label,
+.invite-container label {
+    color: #AEB3BC;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.newboard-container input,
+.invite-container input {
+    width: 100%;
+    padding: 0.9rem;
+
+    background: #171719;
+    border: 1px solid #39393D;
+    border-radius: 8px;
+
+    color: #F5F5F5;
+    outline: none;
+    font-family: 'Manrope', sans-serif;
+}
+
+.newboard-container input:focus,
+.invite-container input:focus {
+    border-color: #929297;
+}
+
+.newboard-container form button,
+.invite-container form button {
+    margin-top: 0.5rem;
+    min-height: 42px;
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+}
+
+
+
+
+/* COLLABORATIVE BOARD WORKSPACE */
+
+.board-workspace {
+    width: 100%;
+    min-height: 800px;
+    padding: 4rem 5rem;
+
+    background: #202023;
+    border-top: 1px solid #29292D;
+
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+
+/* WORKSPACE HEADER */
+
+.board-workspace-header {
+    position: relative;
+    margin-bottom: 3rem;
+}
+
+.board-workspace-header h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 42px;
+    font-weight: 300;
+    margin-top: 0.8rem;
+}
+
+.board-workspace-header button {
+    background: #171719;
+    color: #F5F5F5;
+    border: 1px solid #39393D;
+    border-radius: 20px;
+    padding: 0.7rem 1.2rem;
+    cursor: pointer;
+    font-family: 'Manrope', sans-serif;
+}
+
+#backToBoards {
+    margin-bottom: 2rem;
+}
+
+#inviteMemberBtn {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+}
+
+.board-workspace-header button:hover {
+    border-color: #929297;
+}
+
+/* BOARD TASK INPUT */
+
+#boardTaskForm {
+    margin-top: 2rem;
+}
+
+#boardTaskInput {
+    color: #F5F5F5;
+}
+
+#boardTaskInput::placeholder {
+    color: #777780;
+}
+
+/* BOARD TASK LIST */
+
+#boardTaskList {
+    width: 100%;
+    margin-top: 35px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* COLLABORATIVE BOARDS - RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .boards-container {
+        width: 95%;
+        padding: 1.5rem;
+        max-height: 90vh;
+    }
+
+    .boards-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .boards-heading h2 {
+        font-size: 32px;
+    }
+
+    .boards-actions {
+        flex-wrap: wrap;
+    }
+
+    .boards-list {
+        grid-template-columns: 1fr;
+    }
+
+    .newboard-container,
+    .invite-container {
+        width: 90%;
+        min-width: 0;
+        padding: 2rem;
+    }
+
+    .board-workspace {
+        padding: 2rem 1rem;
+        min-height: 600px;
+    }
+
+    .board-workspace-header h2 {
+        font-size: 30px;
+        overflow-wrap: anywhere;
+    }
+
+    #inviteMemberBtn {
+        position: static;
+        margin-top: 1.5rem;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .boards-header {
+        padding-bottom: 1rem;
+    }
+
+    .boards-content {
+        padding-top: 2rem;
+    }
+
+    .boards-actions {
+        width: 100%;
+    }
+
+    .boards-actions button {
+        flex: 1;
+        padding: 0.6rem;
+        font-size: 11px;
+    }
+
+    .board-card {
+        padding: 1.5rem;
+    }
+
+    .board-workspace-header button {
+        font-size: 11px;
+    }
+
+}
+

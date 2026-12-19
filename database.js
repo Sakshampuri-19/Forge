@@ -1,6 +1,6 @@
 const { Pool } = require("pg");
 
-const pool = new Pool({
+const pool = new Pool({                                //what is connection pool ?
     connectionString: process.env.DATABASE_URL
 });
 

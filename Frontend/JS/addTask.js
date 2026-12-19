@@ -24,7 +24,11 @@ async function addTask(){
 
 
     getTask();
-document.getElementById("taskInput").value = "";             // input will not have previous traces of tasks
+
+    
+
+
+document.getElementById("taskInput").value = "";            
 }
 const taskForm = document.getElementById("taskform");
 

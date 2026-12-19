@@ -7,7 +7,7 @@ function sign(payload,SecretKey){
                 alg:"HS256",                                            //creating header
                 typ : "JWT"
         }
-        const now =Math.floor(Date.now()/1000)                         // to get unix timestamp
+        const now = Math.floor(Date.now()/1000)                         // to get unix timestamp
 
         payload.iat=now;
         payload.exp=now + 15*60;                                         
@@ -31,6 +31,7 @@ function sign(payload,SecretKey){
                         .toString("base64url")
 
 
+
         //making signature input so that we can make actual signature using HS256
 
         const signatureInput = encoded_header + "." + encoded_payload
@@ -46,8 +47,6 @@ function sign(payload,SecretKey){
         // this is final jwt
         const token = encoded_header + "." + encoded_payload + "." + signature
 
-
-  
 
 
         return  token                                                                    //returning the final JWT
