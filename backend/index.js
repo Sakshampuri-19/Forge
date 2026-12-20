@@ -20,7 +20,8 @@ const app = express();
 app.use(cors({
     origin: [
         "https://forge-9hcf.netlify.app",
-        "http://127.0.0.1:5500"
+        "http://127.0.0.1:5500",
+        "https://deploy-preview-1--forge-9hcf.netlify.app"
     ]
 }));
 /*BUT NOW WE WILL NOT BE USING LOCAL FRONTEND SO WE GOTTA CHANGE CORS too*/
