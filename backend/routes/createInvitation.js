@@ -12,10 +12,7 @@ router.post("/board/:board_id/invite", async (req, res) => {
 
 
     if (
-    typeof email !== "string" ||
-    !email.trim() ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
-        ) {
+    typeof email !== "string" ) {
     return res.status(400).json({
         message: "Valid Email Required"
         });
@@ -53,8 +50,7 @@ const invited_email = email.trim().toLowerCase();
 
         await sql.query("INSERT INTO board_invitations(board_id, token_hash, invited_email, expires_at, created_by) VALUES ($1, $2, $3, $4, $5)",[board_id,token_hash,invited_email,expires_at,user_id])
 
-        const invitation_link =
-            `https://forge-9hcf.netlify.app/?token=${token}`
+        const invitation_link = token
 
         return res.status(201).json({
             message: "Invitation Created",
