@@ -626,11 +626,21 @@ copyInviteBtn.addEventListener("click", async function() {
 
 inviteForm.addEventListener("submit", async function(event) {
 
+    let invitationToken = inviteToken.value.trim();
+
+    if(invitationToken.includes("?token=")) {
+
+    const url = new URL(invitationToken);
+
+    invitationToken = url.searchParams.get("token");
+
+}
+
     event.preventDefault();
 
     const token = localStorage.getItem("token");
 
-    const invitationToken = inviteToken.value.trim();
+    
 
     if(invitationToken === "") {
 
