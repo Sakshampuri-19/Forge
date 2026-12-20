@@ -1,4 +1,4 @@
-
+//page opens and user is not using andy boarrd iey
 let currentBoardId = null;
 
 
@@ -26,7 +26,7 @@ closeBoard.addEventListener("click", function() {
 });
 
 
-// functionality to new board
+                // functionality to new board
 
 const newBoard = document.getElementById("newBoardBtn");
 const newBoardOverlay = document.getElementById("newBoardOverlay");
@@ -59,8 +59,6 @@ newBoardForm.addEventListener("submit", async function(event) {
     const token = localStorage.getItem("token");
 
     try {
-
-        // sending request to backend
 
         const response = await fetch(
             "https://forge-production-ba3fde52.up.railway.app/Forge/create-board",
@@ -261,27 +259,24 @@ async function getBoardTasks() {
 
         boardTaskList.innerHTML = "";
 
-        // going through every task
+        // doing this for every task
 
         data.tasks.forEach(function(task) {
 
             const taskDiv = document.createElement("div");
 
             taskDiv.classList.add("task");
-
-            // displaying task text
+  
 
             const taskText = document.createElement("span");
 
             taskText.textContent = task.task_text;
 
-            // checking whether task is completed
 
             if(task.is_completed === true) {
 
-                taskDiv.classList.add("completed");
-
-            }
+                taskDiv.classList.add("completed");      //this complete isn't that complete this is css line through complete
+                         }
 
             // complete and undo button
 
@@ -437,7 +432,7 @@ async function deleteBoardTask(task_id) {
 }
 
 
-// completing and undoing a board task
+// completeg and undo a board task
 
 async function completeBoardTask(task) {
 

@@ -2,7 +2,6 @@
 const express = require("express")
 const sql = require("../../database")
 const crypto = require("crypto")
-
 const router = express.Router()
 
 router.post("/boards/accept-invitation", async (req, res) => {
@@ -28,17 +27,14 @@ router.post("/boards/accept-invitation", async (req, res) => {
 
     try {
 
-        client = await sql.connect()
+        //connex=ct og with db client
+        client = await sql.connect()                    
 
         await client.query("BEGIN")
 
         // will give all detail about user whose token is .... 
         const invitation = await client.query(
-            `SELECT * FROM board_invitations
-             WHERE token_hash = $1
-             AND accepted_at IS NULL
-             AND expires_at > CURRENT_TIMESTAMP
-             FOR UPDATE`,
+            `SELECT * FROM board_invitations WHERE token_hash = $1 AND accepted_at IS NULL AND expires_at > CURRENT_TIMESTAMP FOR UPDATE`,
             [token_hash]
         )
 
@@ -70,20 +66,12 @@ router.post("/boards/accept-invitation", async (req, res) => {
 
         // Add user to board
         await client.query(
-            `INSERT INTO board_members
-             (board_id, user_id, role)
-             VALUES ($1, $2, $3)
-             ON CONFLICT (board_id, user_id) DO NOTHING`,
-            [board_id, user_id, "member"]
-        )
+            `INSERT INTO board_members (board_id, user_id, role) VALUES ($1, $2, $3) ON CONFLICT (board_id, user_id) DO NOTHING`,[board_id, user_id, "member"])
 
         // Mark invitation as accepted
+        // inside table it is null initially but as soon as user accepts now  we will prevent from anotther accepting of entry
         await client.query(
-            `UPDATE board_invitations
-             SET accepted_at = CURRENT_TIMESTAMP
-             WHERE id = $1`,
-            [invite.id]
-        )
+            `UPDATE board_invitations SET accepted_at = CURRENT_TIMESTAMP WHERE id = $1`, [invite.id]) 
 
         await client.query("COMMIT")
 
@@ -94,6 +82,7 @@ router.post("/boards/accept-invitation", async (req, res) => {
 
     } catch (err) {
 
+        //checking if the client is connected
         if (client) {
             try {
                 await client.query("ROLLBACK")
