@@ -61,8 +61,8 @@ router.post("/boards/accept-invitation", async (req, res) => {
             await client.query("ROLLBACK")
 
             return res.status(403).json({
-                message: "This Invitation Was Not Created For You
-                "
+                message: "This Invitation Was Not Created For You"
+                
             })
         }
 
