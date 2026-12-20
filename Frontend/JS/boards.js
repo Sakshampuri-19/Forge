@@ -548,6 +548,11 @@ generateInviteBtn.addEventListener("click", async function() {
 
     const email = inviteEmail.value.trim();
 
+
+    // Clear previous invitation
+    generatedInviteToken.value = "";
+    generatedInviteSection.hidden = true;
+
     if(currentBoardId === null) {
         alert("Please open a board first.");
         return;
@@ -626,23 +631,22 @@ copyInviteBtn.addEventListener("click", async function() {
 
 inviteForm.addEventListener("submit", async function(event) {
 
-    let invitationToken = inviteToken.value.trim();
-
-    if(invitationToken.includes("?token=")) {
-
-    const url = new URL(invitationToken);
-
-    invitationToken = url.searchParams.get("token");
-
-}
-
     event.preventDefault();
 
     const token = localStorage.getItem("token");
 
-    
+    let invitationToken = inviteToken.value.trim();
 
-    if(invitationToken === "") {
+    // If the user pasted the complete URL, extract the token
+    if(invitationToken.includes("?token=")) {
+
+        const url = new URL(invitationToken);
+
+        invitationToken = url.searchParams.get("token");
+
+    }
+
+    if(!invitationToken) {
 
         alert("Please enter an invitation token.");
 
@@ -662,8 +666,11 @@ inviteForm.addEventListener("submit", async function(event) {
                     "Authorization": `Bearer ${token}`
                 },
 
+
+
+  
                 body: JSON.stringify({
-                    invitation_token: invitationToken
+                    token: invitationToken
                 })
 
             }
