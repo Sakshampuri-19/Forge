@@ -533,6 +533,8 @@ closeInvite.addEventListener("click", function() {
 
 const generateInviteBtn = document.getElementById("generateInviteBtn");
 
+const inviteEmail = document.getElementById("inviteEmail");
+
 const generatedInviteSection = document.getElementById("generatedInviteSection");
 
 const generatedInviteToken = document.getElementById("generatedInviteToken");
@@ -544,12 +546,16 @@ generateInviteBtn.addEventListener("click", async function() {
 
     const token = localStorage.getItem("token");
 
+    const email = inviteEmail.value.trim();
+
     if(currentBoardId === null) {
-
         alert("Please open a board first.");
-
         return;
+    }
 
+    if(!email) {
+        alert("Please enter an email address.");
+        return;
     }
 
     try {
@@ -560,8 +566,13 @@ generateInviteBtn.addEventListener("click", async function() {
                 method: "POST",
 
                 headers: {
+                    "Content-Type": "application/json",
                     "Authorization": `Bearer ${token}`
-                }
+                },
+
+                body: JSON.stringify({
+                    email: email
+                })
             }
         );
 
@@ -571,21 +582,9 @@ generateInviteBtn.addEventListener("click", async function() {
 
             console.log("Invitation response:", data);
 
-            // getting invitation token from backend
+            generatedInviteToken.value = data.invitation_link;
 
-            const invitation = data.invitation_token || data.token;
-
-            if(invitation) {
-
-                generatedInviteToken.value = invitation;
-
-                generatedInviteSection.hidden = false;
-
-            } else {
-
-                alert("Invitation created, but token field needs verification.");
-
-            }
+            generatedInviteSection.hidden = false;
 
         } else {
 
