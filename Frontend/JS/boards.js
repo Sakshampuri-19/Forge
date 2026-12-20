@@ -156,7 +156,7 @@ async function getBoards() {
             boardCard.innerHTML = `
                 <h3>${board.board_name}</h3>
                 <p>Collaborative Board</p>
-                <span>Open Board →</span>
+                <button class="delete-board-btn">Delete Board</button>
             `;
 
             // opening selected board
@@ -168,6 +168,16 @@ async function getBoards() {
             });
 
             boardsList.appendChild(boardCard);
+
+            const deleteBoardBtn = boardCard.querySelector(".delete-board-btn");
+
+            deleteBoardBtn.addEventListener("click", function(event) {
+
+            event.stopPropagation();    
+
+            deleteBoard(board.id);
+
+});
 
         });
 
@@ -719,3 +729,55 @@ inviteForm.addEventListener("submit", async function(event) {
     }
 
 });
+
+
+// deleting a board
+
+async function deleteBoard(board_id) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this board?"
+    );
+
+    if(!confirmDelete) {
+        return;
+    }
+
+    const token = localStorage.getItem("token");
+
+    try {
+
+        const response = await fetch(
+            `https://forge-production-ba3fde52.up.railway.app/Forge/delete-board/${board_id}`,
+            {
+                method: "DELETE",
+
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if(response.ok) {
+
+            alert(data.message);
+
+            getBoards();
+
+        } else {
+
+            alert(data.message);
+
+        }
+
+    } catch(error) {
+
+        console.log("Error deleting board:", error);
+
+        alert("Something went wrong.");
+
+    }
+
+}

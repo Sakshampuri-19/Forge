@@ -70,8 +70,8 @@ const getBoard = require("./routes/getBoard")
 app.use("/Forge",authorization,getBoard)
 
 
-const deleteBoard = require("./routes/deleteBoardtask")
-app.use("/Forge",authorization,deleteBoard)
+const deleteBoardTask = require("./routes/deleteBoardtask")
+app.use("/Forge",authorization,deleteBoardTask)
 
 
 const updateBoard = require("./routes/updateBoardTask")
@@ -90,6 +90,10 @@ app.use("/Forge", authorization, createInvitation);
 
 const acceptInvitation = require("./routes/acceptInvitation");
 app.use("/Forge", authorization, acceptInvitation);
+
+
+const deleteBoard = require("./routes/deleteBoard")
+app.use("/Forge",authorization,deleteBoard)
 
 
 /*Now we are not running it locally so local port won't work 

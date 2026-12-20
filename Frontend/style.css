@@ -938,7 +938,7 @@ a{
 
 }
 
-/* OVERLAY LAYERING */
+                                                        /* OVERLAY LAYERING */
 
 .boards-overlay {
     z-index: 1000;
@@ -957,7 +957,7 @@ a{
 }
 
 
-/* HIDDEN OVERLAYS */
+                                                                    /* HIDDEN OVERLAYS */
 
 .boards-overlay[hidden],
 .newboard-overlay[hidden],
@@ -993,7 +993,7 @@ a{
 }
 
 
-/* BOARDS HEADER */
+                                                    /* BOARDS HEADER */
 
 .boards-header {
 
@@ -1017,7 +1017,7 @@ a{
 }
 
 
-/* BOARDS CONTENT */
+                                                            /* BOARDS CONTENT */
 
 .boards-content {
     padding-top: 3rem;
@@ -1067,7 +1067,7 @@ a{
 }
 
 
-/* BOARD LIST */
+                                                        /* BOARD LIST */
 
 .boards-list {
 
@@ -1080,9 +1080,7 @@ a{
 }
 
 
-/* =========================================
-   BOARD CARDS
-========================================= */
+                                                                /*   BOARD CARDS*/
 
 .board-card {
 
@@ -1166,9 +1164,7 @@ a{
 }
 
 
-/* =========================================
-   NEW BOARD & INVITATION OVERLAYS
-========================================= */
+                                                            /* NEW BOARD & INVITATION OVERLAYS*/
 
 .newboard-container,
 .invite-container {
@@ -1266,7 +1262,7 @@ a{
 }
 
 
-/* INVITATION SECTIONS */
+                                                /* INVITATION SECTIONS */
 
 .generate-invite,
 .accept-invite {
@@ -1357,7 +1353,7 @@ a{
 }
 
 
-/* WORKSPACE HEADER */
+                                        /* WORKSPACE HEADER */
 
 .board-workspace-header {
 
@@ -1436,9 +1432,7 @@ a{
 }
 
 
-/* =========================================
-   BOARD TASK FORM
-========================================= */
+                                        /*  BOARD TASK FORM*/
 
 #boardTaskForm {
 
@@ -1576,7 +1570,7 @@ a{
 }
 
 
-/* COMPLETED TASK */
+                                        /* COMPLETED TASK */
 
 .task.completed {
 
@@ -1595,7 +1589,7 @@ a{
 }
 
 
-/* TASK BUTTONS */
+                        /* TASK BUTTONS */
 
 .task button {
 
@@ -1641,9 +1635,7 @@ a{
 }
 
 
-/* =========================================
-   RESPONSIVE
-========================================= */
+                                /*RESPONSIVENESS */ 
 
 @media (max-width: 768px) {
 
@@ -1739,4 +1731,35 @@ a{
 .generate-invite[hidden],
 .accept-invite[hidden] {
     display: none !important;
+}
+/* 
+DELETE BUTTON */
+
+.delete-board-btn {
+    background: #29292D;
+    color: #F5F5F5;
+    border: 1px solid #39393D;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s ease;
+    transform: scale(0.5);
+
+
+   
+}
+
+.delete-board-btn:hover {
+    background: #522929;
+    border-color: #5b2d2d;
+}
+    .delete-board-btn {
+    margin-left: auto;
+}
+.board-card {
+    display: flex;
+    align-items: center;
+  
+    gap:1rem
 }
