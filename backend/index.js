@@ -3,7 +3,7 @@
 const path = require("path");
 
 require("dotenv").config({                      /* config- dotenv used for reading .env file  and to load them we use process and it can be used by config only
-                                               /* __dirname tells current fileder we are in*/
+                                               /* __dirname tells current foleder we are in*/
     path: path.join(__dirname, "secret.env")
 });
 
@@ -24,6 +24,7 @@ app.use(cors({
         "https://deploy-preview-1--forge-9hcf.netlify.app"
     ]
 }));
+
 /*BUT NOW WE WILL NOT BE USING LOCAL FRONTEND SO WE GOTTA CHANGE CORS too*/
 
 app.use(express.json());
@@ -61,11 +62,34 @@ const del = require("./routes/delete");
 app.use("/Forge", authorization,del)
 
 
+const createBoard =require("./routes/createBoard")
+app.use("/Forge",authorization,createBoard)
 
-/*
-app.listen(5000, () => {
-    console.log("Forge server running on port 5000");
-});*/
+
+const getBoard = require("./routes/getBoard")
+app.use("/Forge",authorization,getBoard)
+
+
+const deleteBoard = require("./routes/deleteBoardtask")
+app.use("/Forge",authorization,deleteBoard)
+
+
+const updateBoard = require("./routes/updateBoardTask")
+app.use("/Forge",authorization,updateBoard)
+
+
+
+const addBoardTask = require("./routes/addBoardTask");
+app.use("/Forge", authorization, addBoardTask);
+
+const getBoardTasks = require("./routes/getboardTasks");
+app.use("/Forge", authorization, getBoardTasks);
+
+const createInvitation = require("./routes/createInvitation");
+app.use("/Forge", authorization, createInvitation);
+
+const acceptInvitation = require("./routes/acceptInvitation");
+app.use("/Forge", authorization, acceptInvitation);
 
 
 /*Now we are not running it locally so local port won't work 
@@ -75,4 +99,4 @@ const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
     console.log(`Forge server running on port ${PORT}`);
-});
+})
