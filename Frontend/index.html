@@ -413,6 +413,8 @@
 
                                                     <!-- ACCEPT INVITATION OVERLAY -->
 
+<!-- INVITATION OVERLAY -->
+
 <div class="invite-overlay" id="inviteOverlay" hidden>
 
     <div class="invite-container">
@@ -421,30 +423,72 @@
             &times;
         </button>
 
-        <p class="eyebrow">JOIN A COLLABORATIVE SPACE</p>
+        <p class="eyebrow">COLLABORATIVE SPACE</p>
 
-        <h2>Accept Invitation</h2>
+        <h2>Invite Members</h2>
 
         <p class="overlay_desc">
-            Enter your invitation token to join a shared board.
+            Share your invitation token or enter a token to join another board.
         </p>
 
-        <form id="inviteForm">
 
-            <label for="inviteToken">INVITATION TOKEN</label>
+        <!-- GENERATEUNG INVITATION -->
 
-            <input
-                type="text"
-                id="inviteToken"
-                placeholder="Paste your invitation token"
-                required
-            >
+        <div class="generate-invite">
 
-            <button type="submit" class="butt2">
-                JOIN BOARD →
+            <h3>Invite someone</h3>
+
+            <p>Generate a token to share this board.</p>
+
+            <button type="button" class="butt2" id="generateInviteBtn">
+                GENERATE INVITATION →
             </button>
 
-        </form>
+            <div id="generatedInviteSection" hidden>
+
+                <label for="generatedInviteToken">
+                    YOUR INVITATION TOKEN
+                </label>
+
+                <input
+                    type="text"
+                    id="generatedInviteToken"
+                    readonly
+                >
+
+                <button type="button" id="copyInviteBtn">
+                    COPY TOKEN
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACCEPT INVITATION -->
+
+        <div class="accept-invite">
+
+            <h3>Join a board</h3>
+
+            <form id="inviteForm">
+
+                <label for="inviteToken">INVITATION TOKEN</label>
+
+                <input
+                    type="text"
+                    id="inviteToken"
+                    placeholder="Paste your invitation token"
+                    required
+                >
+
+                <button type="submit" class="butt2">
+                    JOIN BOARD →
+                </button>
+
+            </form>
+
+        </div>
 
     </div>
 

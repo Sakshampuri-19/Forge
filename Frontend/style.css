@@ -1151,162 +1151,436 @@ a{
 
 
 
-/* COLLABORATIVE BOARD WORKSPACE */
+
 
 .board-workspace {
+
     width: 100%;
     min-height: 800px;
+
     padding: 4rem 5rem;
 
     background: #202023;
+
     border-top: 1px solid #29292D;
 
     border-bottom-left-radius: 40px;
     border-bottom-right-radius: 40px;
+
 }
+
 
 /* WORKSPACE HEADER */
 
 .board-workspace-header {
+
     position: relative;
+
     margin-bottom: 3rem;
+
+    padding-bottom: 2rem;
+
+    border-bottom: 1px solid #39393D;
+
+}
+
+.board-workspace-header .eyebrow {
+
+    color: #929297;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
 }
 
 .board-workspace-header h2 {
+
     font-family: 'Manrope', sans-serif;
+
     font-size: 42px;
+
     font-weight: 300;
+
+    color: #F5F5F5;
+
     margin-top: 0.8rem;
+
+    overflow-wrap: anywhere;
+
 }
 
 .board-workspace-header button {
+
     background: #171719;
+
     color: #F5F5F5;
+
     border: 1px solid #39393D;
+
     border-radius: 20px;
+
     padding: 0.7rem 1.2rem;
+
     cursor: pointer;
+
     font-family: 'Manrope', sans-serif;
-}
 
-#backToBoards {
-    margin-bottom: 2rem;
-}
+    font-size: 12px;
 
-#inviteMemberBtn {
-    position: absolute;
-    right: 0;
-    bottom: 0;
+    transition: 0.3s ease;
+
 }
 
 .board-workspace-header button:hover {
+
     border-color: #929297;
+
+    background: #29292D;
+
 }
 
-/* BOARD TASK INPUT */
+#backToBoards {
+
+    margin-bottom: 2rem;
+
+}
+
+#inviteMemberBtn {
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 2rem;
+
+}
+
+
+
 
 #boardTaskForm {
-    margin-top: 2rem;
+
+    width: 100%;
+
+    max-width: 850px;
+
+    margin: 2rem auto 0;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
 }
 
 #boardTaskInput {
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 1rem 1.2rem;
+
+    background: #171719;
+
+    border: 1px solid #39393D;
+
+    border-radius: 10px;
+
     color: #F5F5F5;
+
+    outline: none;
+
+    font-family: 'Manrope', sans-serif;
+
+    font-size: 13px;
+
+    transition: border-color 0.3s ease;
+
+}
+
+#boardTaskInput:focus {
+
+    border-color: #929297;
+
 }
 
 #boardTaskInput::placeholder {
+
     color: #777780;
+
 }
 
-/* BOARD TASK LIST */
+#boardTaskForm .addTask {
+
+    width: 48px;
+
+    height: 48px;
+
+    flex-shrink: 0;
+
+    background: #F5F5F5;
+
+    color: #171719;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+}
+
+#boardTaskForm .addTask:hover {
+
+    background: #B9B9BE;
+
+    transform: translateY(-2px);
+
+}
+
+
 
 #boardTaskList {
+
     width: 100%;
-    margin-top: 35px;
+
+    max-width: 850px;
+
+    margin: 35px auto 0;
 
     display: flex;
+
     flex-direction: column;
-    align-items: center;
+
+    gap: 12px;
+
 }
 
-/* COLLABORATIVE BOARDS - RESPONSIVENESS */
+
+/* INDIVIDUAL TASK */
+
+.task {
+
+    width: 100%;
+
+    min-height: 75px;
+
+    padding: 1.2rem 1.5rem;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: #171719;
+
+    border: 1px solid #39393D;
+
+    border-radius: 12px;
+
+    transition: border-color 0.3s ease,
+                background 0.3s ease;
+
+}
+
+.task:hover {
+
+    border-color: #66666D;
+
+}
+
+
+/* TASK TEXT */
+
+.task span {
+
+    flex: 1;
+
+    min-width: 0;
+
+    color: #F5F5F5;
+
+    font-family: 'Manrope', sans-serif;
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+
+    line-height: 1.6;
+
+}
+
+
+/* COMPLETED TASK */
+
+.task.completed {
+
+    background: #1B1B1E;
+
+    border-color: #303034;
+
+}
+
+.task.completed span {
+
+    text-decoration: line-through;
+
+    color: #777780;
+
+    opacity: 0.7;
+
+}
+
+
+/* TASK BUTTONS */
+
+.task button {
+
+    padding: 0.6rem 1rem;
+
+    border: 1px solid #39393D;
+
+    border-radius: 7px;
+
+    background: #202023;
+
+    color: #F5F5F5;
+
+    font-family: 'Manrope', sans-serif;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    flex-shrink: 0;
+
+}
+
+.task button:hover {
+
+    border-color: #929297;
+
+    background: #29292D;
+
+}
+
+
+/* DELETE BUTTON */
+
+.task button:last-child {
+
+    color: #929297;
+
+}
+
+.task button:last-child:hover {
+
+    color: #F5F5F5;
+
+    border-color: #777780;
+
+}
+
+
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
 
-    .boards-container {
-        width: 95%;
-        padding: 1.5rem;
-        max-height: 90vh;
-    }
-
-    .boards-heading {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.5rem;
-    }
-
-    .boards-heading h2 {
-        font-size: 32px;
-    }
-
-    .boards-actions {
-        flex-wrap: wrap;
-    }
-
-    .boards-list {
-        grid-template-columns: 1fr;
-    }
-
-    .newboard-container,
-    .invite-container {
-        width: 90%;
-        min-width: 0;
-        padding: 2rem;
-    }
-
     .board-workspace {
-        padding: 2rem 1rem;
+
+        padding: 2.5rem 1.5rem;
+
         min-height: 600px;
+
     }
 
     .board-workspace-header h2 {
-        font-size: 30px;
-        overflow-wrap: anywhere;
+
+        font-size: 32px;
+
     }
 
     #inviteMemberBtn {
+
         position: static;
+
         margin-top: 1.5rem;
+
+    }
+
+    #boardTaskForm {
+
+        gap: 8px;
+
+    }
+
+    .task {
+
+        padding: 1rem;
+
+        flex-wrap: wrap;
+
     }
 
 }
+
 
 @media (max-width: 480px) {
 
-    .boards-header {
-        padding-bottom: 1rem;
+    .board-workspace {
+
+        padding: 2rem 1rem;
+
     }
 
-    .boards-content {
-        padding-top: 2rem;
-    }
+    .board-workspace-header h2 {
 
-    .boards-actions {
-        width: 100%;
-    }
+        font-size: 28px;
 
-    .boards-actions button {
-        flex: 1;
-        padding: 0.6rem;
-        font-size: 11px;
-    }
-
-    .board-card {
-        padding: 1.5rem;
     }
 
     .board-workspace-header button {
+
         font-size: 11px;
+
+    }
+
+    #boardTaskInput {
+
+        font-size: 12px;
+
+        padding: 0.9rem;
+
+    }
+
+    .task {
+
+        gap: 8px;
+
+    }
+
+    .task span {
+
+        width: 100%;
+
+        flex-basis: 100%;
+
+    }
+
+    .task button {
+
+        padding: 0.5rem 0.8rem;
+
+        font-size: 10px;
+
     }
 
 }
-
