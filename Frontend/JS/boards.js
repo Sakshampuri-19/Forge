@@ -500,6 +500,9 @@ const inviteBtn = document.getElementById("openInviteBtn");
 
 const inviteOverlay = document.getElementById("inviteOverlay");
 
+const generateInviteSection = document.querySelector(".generate-invite");
+const acceptInviteSection = document.querySelector(".accept-invite");
+
 const closeInvite = document.getElementById("closeInvite");
 
 const inviteMemberBtn = document.getElementById("inviteMemberBtn");
@@ -511,14 +514,34 @@ const inviteToken = document.getElementById("inviteToken");
 
 // opening invite overlay
 
+// OPEN INVITE — JOIN AN EXISTING BOARD
+
 inviteBtn.addEventListener("click", function(event) {
 
     event.preventDefault();
+
+    generateInviteSection.hidden = true;
+    acceptInviteSection.hidden = false;
 
     inviteOverlay.hidden = false;
 
 });
 
+// INVITE MEMBER — GENERATE AN INVITATION
+
+inviteMemberBtn.addEventListener("click", function() {
+
+    acceptInviteSection.hidden = true;
+    generateInviteSection.hidden = false;
+
+    // Clear previous invitation
+    inviteEmail.value = "";
+    generatedInviteToken.value = "";
+    generatedInviteSection.hidden = true;
+
+    inviteOverlay.hidden = false;
+
+});
 
 // closing invite overlay
 

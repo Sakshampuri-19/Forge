@@ -1735,3 +1735,8 @@ a{
     }
 
 }
+
+.generate-invite[hidden],
+.accept-invite[hidden] {
+    display: none !important;
+}

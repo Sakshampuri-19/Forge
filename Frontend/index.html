@@ -335,16 +335,14 @@
                 <div>
                     <p class="eyebrow">COLLABORATIVE SPACES</p>
                     <h2>My Boards</h2>
-                    <p id="boardsCount">
-                        Your shared and owned boards
-                    </p>
+                    <p id="boardsCount"></p>
                 </div>
 
                 <div class="boards-actions">
 
                     <button type="button" id="openInviteBtn" class="butt1">
                         <i class="fa-solid fa-link"></i>
-                        Open Invite
+                        JOIN
                     </button>
 
                     <button type="button" id="newBoardBtn" class="butt2">
@@ -390,8 +388,7 @@
             <input
                 type="text"
                 id="boardName"
-                placeholder="e.g. Project Alpha"
-                maxlength="100"
+                placeholder="e.g. Project IGI"
                 required
             >
 
@@ -421,13 +418,10 @@
 
         <h2>Invite Members</h2>
 
-        <p class="overlay_desc">
-            Share your invitation token or enter a token to join another board.
-        </p>
-
+  
                                                           <!-- GENERATE INVITATION -->
 
-        <div class="generate-invite">
+        <div class="generate-invite" hidden>
 
             <h3>Invite someone</h3>
 
@@ -466,7 +460,7 @@
 
                                                      <!-- ACCEPT INVITATION -->
 
-        <div class="accept-invite">
+        <div class="accept-invite" hidden>
 
             <h3>Join a board</h3>
 
