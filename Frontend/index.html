@@ -314,12 +314,10 @@
 
 
 
-
 <div class="boards-overlay" id="boardsOverlay" hidden>
 
     <div class="boards-container">
 
-        <!-- Overlay Header -->
         <header class="boards-header">
 
             <p>FORGE · COLLABORATIVE BOARDS</p>
@@ -330,7 +328,6 @@
 
         </header>
 
-        <!-- Boards Content -->
         <div class="boards-content">
 
             <div class="boards-heading">
@@ -344,6 +341,7 @@
                 </div>
 
                 <div class="boards-actions">
+
                     <button type="button" id="openInviteBtn" class="butt1">
                         <i class="fa-solid fa-link"></i>
                         Open Invite
@@ -353,14 +351,12 @@
                         <i class="fa-solid fa-plus"></i>
                         NEW BOARD
                     </button>
+
                 </div>
 
             </div>
 
-            <!-- Board List -->
-            <div class="boards-list" id="boardsList">
-
-            </div>
+            <div class="boards-list" id="boardsList"></div>
 
         </div>
 
@@ -368,7 +364,8 @@
 
 </div>
 
-                                            <!-- NEW BOARD OVERLAY -->
+
+                                            <!--  NEW BOARD OVERLAY  -->
 
 <div class="newboard-overlay" id="newBoardOverlay" hidden>
 
@@ -410,10 +407,7 @@
 </div>
 
 
-
-                                                    <!-- ACCEPT INVITATION OVERLAY -->
-
-<!-- INVITATION OVERLAY -->
+                                    <!-- INVITATION OVERLAY  -->
 
 <div class="invite-overlay" id="inviteOverlay" hidden>
 
@@ -431,8 +425,7 @@
             Share your invitation token or enter a token to join another board.
         </p>
 
-
-        <!-- GENERATEUNG INVITATION -->
+                                                          <!-- GENERATE INVITATION -->
 
         <div class="generate-invite">
 
@@ -440,13 +433,12 @@
 
             <p>Generate a token to share this board.</p>
 
-             
-                <input
+            <input
                 type="email"
                 id="inviteEmail"
                 placeholder="Enter member's email"
                 required
-                >
+            >
 
             <button type="button" class="butt2" id="generateInviteBtn">
                 GENERATE INVITATION →
@@ -462,8 +454,7 @@
                     type="text"
                     id="generatedInviteToken"
                     readonly
-                    >
-               
+                >
 
                 <button type="button" id="copyInviteBtn">
                     COPY TOKEN
@@ -473,8 +464,7 @@
 
         </div>
 
-
-        <!-- ACCEPT INVITATION -->
+                                                     <!-- ACCEPT INVITATION -->
 
         <div class="accept-invite">
 
@@ -504,53 +494,50 @@
 </div>
 
 
-
-                                                     <!-- COLLABORATIVE BOARD WORKSPACE -->
+                                            <!--BOARD WORKSPACE OVERLAY -->
 
 <section class="board-workspace" id="boardWorkspace" hidden>
 
-    <!-- Workspace Header -->
+    <div class="board-workspace-container">
 
-    <header class="board-workspace-header">
+        <header class="board-workspace-header">
 
-        <button type="button" id="backToBoards">
-            <i class="fa-solid fa-arrow-left"></i>
-            Back to Boards
-        </button>
+            <button type="button" id="backToBoards">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Boards
+            </button>
 
-        <p class="eyebrow">COLLABORATIVE SPACE</p>
+            <p class="eyebrow">COLLABORATIVE SPACE</p>
 
-        <h2 id="currentBoardName">Board Name</h2>
+            <h2 id="currentBoardName">Board Name</h2>
 
-        <button type="button" id="inviteMemberBtn">
-            <i class="fa-solid fa-user-plus"></i>
-            Invite Member
-        </button>
+            <button type="button" id="inviteMemberBtn">
+                <i class="fa-solid fa-user-plus"></i>
+                Invite Member
+            </button>
 
-    </header>
+        </header>
 
+        <!-- ADD TASK -->
 
-    <!-- Add Task Form -->
+        <form class="taskInputSection" id="boardTaskForm">
 
-    <form class="taskInputSection" id="boardTaskForm">
+            <input
+                type="text"
+                id="boardTaskInput"
+                placeholder="What needs to be done?"
+                required
+            >
 
-        <input
-            type="text"
-            id="boardTaskInput"
-            placeholder="What needs to be done?"
-            required
-        >
+            <button type="submit" class="addTask">
+                <i class="fa-solid fa-plus"></i>
+            </button>
 
-        <button type="submit" class="addTask">
-            <i class="fa-solid fa-plus"></i>
-        </button>
+        </form>
 
-    </form>
+        <!-- SHARED TASK LIST -->
 
-
-    <!-- Shared Task List -->
-
-    <div class="taskList" id="boardTaskList">
+        <div class="taskList" id="boardTaskList"></div>
 
     </div>
 
